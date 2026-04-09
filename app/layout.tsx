@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { GFS_Didot } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const didot = GFS_Didot({
+  variable: "--font-didot",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -23,11 +19,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${didot.variable} h-full antialiased`}>
+      <body className="relative min-h-full bg-background font-sans">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10"
+        >
+          <div className="absolute -left-32 top-[-10rem] h-80 w-80 rounded-full bg-emerald-300/40 blur-3xl" />
+          <div className="absolute right-[-6rem] top-40 h-72 w-72 rounded-full bg-lime-200/60 blur-3xl" />
+          <div className="absolute bottom-[-6rem] left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-green-300/40 blur-3xl" />
+        </div>
+        <div className="relative flex min-h-full flex-col">{children}</div>
+      </body>
     </html>
   );
 }

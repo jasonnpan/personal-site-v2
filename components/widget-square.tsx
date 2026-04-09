@@ -26,20 +26,20 @@ export function WidgetSquare({
         .join(" ")}
     >
       <div className="min-h-0 flex-1">
-        <p className="text-[0.7rem] font-medium leading-tight text-foreground/50 md:text-xs">
+        <p className="text-sm font-medium leading-tight text-foreground/70 md:text-base">
           {meta}
         </p>
-        <h2 className="mt-3 text-base font-semibold leading-snug tracking-tight text-foreground md:text-lg">
+        <h2 className="mt-3 text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl">
           {title}
         </h2>
         {description ? (
-          <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-foreground/65">
+          <p className="mt-2 line-clamp-4 text-lg leading-relaxed text-foreground/80">
             {description}
           </p>
         ) : null}
       </div>
       {footer ? (
-        <div className="mt-auto border-t border-foreground/10 pt-3 text-xs text-foreground/45">
+        <div className="mt-auto border-t border-foreground/10 pt-3 text-base text-foreground/60">
           {footer}
         </div>
       ) : null}
