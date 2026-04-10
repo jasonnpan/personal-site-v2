@@ -3,9 +3,9 @@ import { WidgetWide } from "@/components/widget-wide";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-full max-w-5xl flex-col gap-12 px-6 py-16 md:gap-16 md:py-24">
+    <main className="mx-auto flex min-h-full max-w-5xl flex-col gap-12 px-6 py-24 md:gap-16 md:py-24">
       <header className="max-w-2xl space-y-4">
-        <h1 className="text-5xl font-semibold tracking-tight text-foreground md:text-6xl">
+        <h1 className="text-6xl font-semibold tracking-tight text-foreground md:text-6xl">
           Hi, I'm Jason 🍋
         </h1>
         <p className="text-2xl leading-relaxed text-foreground/90">
@@ -75,14 +75,14 @@ export default function Home() {
           id="work-heading"
           className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
         >
-          Work Experience 🌻
+          Experience 🌻
         </h2>
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
           <li className="sm:col-span-2 lg:col-span-3">
             <WidgetWide
-              meta="Incoming Software Engineering Intern"
+              meta="Software Engineering Intern"
               title="Whatnot"
-              description="Developing and shipping features across the stack."
+              description="Infrastructure for the web platform team."
               date="Summer 2026"
             />
           </li>
@@ -90,7 +90,7 @@ export default function Home() {
             <WidgetWide
               meta="Software Engineering Intern"
               title="Faire"
-              description="Explored model training + evaluation workflows."
+              description="Volume pricing & 5% back sitewide program."
               date="Summer 2025"
             />
           </li>
@@ -98,7 +98,7 @@ export default function Home() {
             <WidgetWide
               meta="Software Engineering Intern"
               title="Microart Services"
-              description="Supported students and graded assignments."
+              description="Bluetooth & IoT for wine inventory management."
               date="Fall 2024"
             />
           </li>
@@ -106,7 +106,7 @@ export default function Home() {
             <WidgetWide
               meta="Software Engineering Intern"
               title="Dandelion Networks"
-              description="Worked on user-facing improvements and QA."
+              description="Messaging & transactions for a crypto wallet app."
               date="Winter 2024"
             />
           </li>
@@ -114,7 +114,7 @@ export default function Home() {
             <WidgetWide
               meta="Software Engineering Intern"
               title="NoTox"
-              description="Built responsive sites and reusable UI components."
+              description="Personalized recommendations for home products."
               date="Summer 2023"
             />
           </li>
@@ -122,7 +122,7 @@ export default function Home() {
             <WidgetWide
               meta="Software Engineering Intern"
               title="Trinity Robotics"
-              description="Guided newcomers through projects and learning."
+              description="E-commerce platform for DIY robotics kits."
               date="Summer 2023"
             />
           </li>
@@ -134,7 +134,7 @@ export default function Home() {
           id="education-heading"
           className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
         >
-          Education 🍋
+          Education 🍀
         </h2>
         <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
           <li className="sm:col-span-2 lg:col-span-3">
@@ -143,7 +143,7 @@ export default function Home() {
               meta="Education"
               title="University of Waterloo"
               description="Bachelor of Computer Science (BCS)"
-              date="2023 – Present"
+              date="Sep 2022 – Apr 2027"
             />
           </li>
         </ul>
