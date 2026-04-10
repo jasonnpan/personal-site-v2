@@ -43,7 +43,7 @@ export function WidgetWide({
           {title}
         </h2>
         {description ? (
-          <p className="mt-2 line-clamp-2 text-lg leading-relaxed text-foreground/80 md:line-clamp-3 md:text-xl">
+          <p className="mt-2 line-clamp-2 text-lg leading-relaxed text-foreground/80 md:line-clamp-3">
             {description}
           </p>
         ) : null}

@@ -44,16 +44,36 @@ export default function Home() {
         >
           Garden 🌱
         </h2>
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-3">
           <li>
             <WidgetSquare
-              meta="Projects · Example"
-              title="Design Spells"
-              description="Placeholder tile—swap meta, title, and copy for a real project."
-              footer="2023"
+              meta="Projects · Hackathon"
+              title="ARchemy"
+              description="1st place @ Hack the North 2025, Snap Spectacles AR track."
+              footer={
+                <>
+                  <a
+                    className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50"
+                    href="https://devpost.com/software/archemy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Devpost
+                  </a>
+                  <span className="mx-2 text-foreground/40">|</span>
+                  <a
+                    className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50"
+                    href="https://github.com/jasonnpan/archemy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </>
+              }
             />
           </li>
-          <li>
+          {/* <li>
             <WidgetSquare
               meta="Writing · Blog"
               title="What the heck is a digital garden?"
@@ -66,7 +86,7 @@ export default function Home() {
               title="Philodendron hederaceum ‘Micans’"
               footer={<span className="uppercase tracking-wide">Araceae</span>}
             />
-          </li>
+          </li> */}
         </ul>
       </section>
 
