@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Bevan, Geist } from "next/font/google";
+import { Bevan, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-geist",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
 });
 
 const bevan = Bevan({
@@ -31,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${bevan.variable} h-full antialiased`}>
+    <html lang="en" className={`${newsreader.variable} ${bevan.variable} h-full antialiased`}>
       <body className="min-h-full bg-background font-sans text-foreground">
         {children}
       </body>
