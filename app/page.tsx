@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { FragranceCollection } from "@/components/fragrance-collection";
-import { experience, intro, links, type Experience } from "@/data/site";
+import { education, experience, intro, links, type Experience } from "@/data/site";
 
 const navigation = [
   // { label: "About", href: "#about" },
@@ -127,10 +127,21 @@ export default function Home() {
         >
           <div className="column">
             <SectionHeading id="hobbies-heading">
-              Hobbies
+              Packs
             </SectionHeading>
           </div>
           <FragranceCollection />
+        </section>
+
+        <section
+          id="education"
+          aria-labelledby="education-heading"
+          className="column scroll-mt-12 pt-20 sm:pt-24"
+        >
+          <SectionHeading id="education-heading">Education</SectionHeading>
+          <div className="-mb-5 py-1.5">
+            <ExperienceEntry job={education} />
+          </div>
         </section>
       </main>
     </>

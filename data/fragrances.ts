@@ -8,6 +8,8 @@ export type Fragrance = {
   image: string;
   /** Fragrantica page. */
   href: string;
+  /** Puts a star on the card. */
+  favorite?: boolean;
 };
 
 export const fragrances: Fragrance[] = [
@@ -83,6 +85,7 @@ export const fragrances: Fragrance[] = [
     impression: "",
     image: "YSL_-_Y_EDT.png",
     href: "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/Y-Eau-de-Toilette-73440.html",
+    favorite: true,
   },
   {
     name: "Philosykos",
@@ -99,6 +102,7 @@ export const fragrances: Fragrance[] = [
     impression: "",
     image: "Diptyque_-_Doson_EDT.png",
     href: "https://www.fragrantica.com/perfume/Diptyque/Do-Son-Eau-de-Toilette-6501.html",
+    favorite: true,
   },
   {
     name: "Terre d'Hermès",
@@ -107,5 +111,6 @@ export const fragrances: Fragrance[] = [
     impression: "",
     image: "Hermes_-_TDH.png",
     href: "https://www.fragrantica.com/perfume/Hermes/Terre-d-Hermes-17.html",
+    favorite: true,
   },
 ];

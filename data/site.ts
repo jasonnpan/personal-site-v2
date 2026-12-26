@@ -45,3 +45,11 @@ export const experience: Experience[] = [
     description: "Built mobile features for an IoT-enabled wine inventory management app."
   },
 ];
+
+export const education: Experience = {
+  company: "University of Waterloo",
+  href: "https://uwaterloo.ca",
+  role: "Bachelor of Computer Science",
+  dates: "2027",
+  description: "",
+};

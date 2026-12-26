@@ -101,7 +101,14 @@ export function FragranceCarousel({
         ))}
       </ul>
 
-      <div className="column mt-3 flex items-center gap-x-5 text-[19px]">
+      <p className="column mt-3 flex items-center gap-2 text-[17px] text-muted">
+        <span aria-hidden="true" className="text-star">
+          ★
+        </span>
+        Current favorite
+      </p>
+
+      <div className="column -mb-2 mt-2 flex items-center gap-x-5 text-[19px]">
         <button
           type="button"
           className={controlClass}

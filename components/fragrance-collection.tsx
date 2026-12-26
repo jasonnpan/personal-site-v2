@@ -22,8 +22,7 @@ export function FragranceCollection() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* The fixed minimum height keeps the page still while the two swap. */}
-      <div className="min-h-[520px] pt-10">
+      <div className="pt-10">
         <AnimatePresence mode="wait" initial={false}>
           {isOpen ? (
             <FragranceCarousel

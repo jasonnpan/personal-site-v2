@@ -3,6 +3,10 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
+/** Fine vertical lines, like the pressed seal on a foil pack. */
+const crimpClass =
+  "absolute inset-x-0 h-6 border-underline bg-[repeating-linear-gradient(90deg,transparent_0_4px,var(--underline)_4px_5px,transparent_5px_8px)]";
+
 type FragrancePackProps = {
   label: string;
   count: number;
@@ -34,10 +38,12 @@ export function FragrancePack({
         type="button"
         onClick={onOpen}
         aria-label={`Open the pack of ${label}, ${count} cards`}
-        className="flex h-[360px] w-[250px] cursor-pointer flex-col items-center justify-center rounded-[5px] border border-underline transition-colors hover:border-foreground"
+        className="relative flex h-[360px] w-[250px] cursor-pointer flex-col overflow-hidden items-center justify-center rounded-[5px] border border-underline transition-colors hover:border-foreground"
       >
+        <span aria-hidden="true" className={`${crimpClass} top-0 border-b`} />
         <span className="text-[27px] font-medium leading-tight">{label}</span>
         <span className="mt-1 text-[17px] text-muted">{count} cards</span>
+        <span aria-hidden="true" className={`${crimpClass} bottom-0 border-t`} />
       </button>
     </motion.div>
   );

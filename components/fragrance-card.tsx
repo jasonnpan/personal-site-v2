@@ -14,7 +14,7 @@ export function FragranceCard({
 }: FragranceCardProps) {
   return (
     <div
-      className={`flex h-full flex-col rounded-[5px] border bg-background transition-[opacity,translate,border-color] duration-300 motion-reduce:transition-none ${
+      className={`relative flex h-full flex-col rounded-[5px] border bg-background transition-[opacity,translate,border-color] duration-300 motion-reduce:transition-none ${
         isSelected
           ? "-translate-y-1.5 border-foreground"
           : "border-underline opacity-70 hover:opacity-100"
@@ -26,6 +26,15 @@ export function FragranceCard({
         onClick={onSelect}
         className="flex w-full flex-1 cursor-pointer flex-col px-4 text-left"
       >
+        {fragrance.favorite ? (
+          <span
+            role="img"
+            aria-label="Current favorite"
+            className="absolute right-5 top-5 text-[22px] leading-none text-star"
+          >
+            ★
+          </span>
+        ) : null}
         <Image
           src={`/fragrances/${fragrance.image}`}
           alt=""
