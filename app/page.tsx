@@ -6,6 +6,7 @@ const navigation = [
   // { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Hobbies", href: "#hobbies" },
+  { label: "School", href: "#education" },
 ];
 
 function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
