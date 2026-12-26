@@ -1,3 +1,3 @@
 A lil site about me.
 
-[jasonpan.me](https://jasonpan.ca/)
+[jasonpan.ca](https://jasonpan.ca/)
