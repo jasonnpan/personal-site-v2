@@ -1,18 +1,58 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf7;
+  --foreground: #0e0f12;
+  --text: #2e3138;
+  --muted: #6b6f78;
+  --underline: #c9ccd3;
+  --line: #e6e6e1;
+  /* Used only by the trading cards. */
+  --ink: #38322d;
+  --stock: #f1ebdc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-didot), Didot, "Didot LT STD", "Linotype Didot", ui-serif, serif;
-  --font-mono: var(--font-didot), Didot, "Didot LT STD", ui-serif, serif;
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-underline: var(--underline);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-stock: var(--stock);
+  --font-card: var(--font-bevan), Rockwell, ui-serif, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@utility column {
+  width: 100%;
+  max-width: 728px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Runs the full page width, with the selected card on the text column's left edge. */
+@utility card-rail {
+  --card: 264px;
+  --edge: max(24px, calc(50% - 340px));
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-inline: var(--edge) calc(100% - var(--edge) - var(--card));
+  scroll-padding-inline-start: var(--edge);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }

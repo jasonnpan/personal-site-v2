@@ -1,173 +1,138 @@
-import { WidgetSquare } from "@/components/widget-square";
-import { WidgetWide } from "@/components/widget-wide";
+import type { ReactNode } from "react";
+import { FragranceCollection } from "@/components/fragrance-collection";
+import { experience, intro, links, type Experience } from "@/data/site";
+
+const navigation = [
+  // { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Hobbies", href: "#hobbies" },
+];
+
+function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <h2
+      id={id}
+      className="border-b border-line pb-3.5 text-[24px] font-medium leading-none text-muted"
+    >
+      {children}
+    </h2>
+  );
+}
+
+function ExperienceEntry({ job }: { job: Experience }) {
+  const className =
+    "group -mx-4 block rounded-md px-4 py-3.5 transition-colors hover:bg-foreground/[0.035]";
+  const content = (
+    <>
+      <div className="flex items-baseline justify-between gap-6">
+        <h3
+          className={`text-lg font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors ${
+            job.href ? "group-hover:decoration-foreground" : ""
+          }`}
+        >
+          {job.company}
+        </h3>
+        <p className="shrink-0 text-[15px] text-muted">{job.dates}</p>
+      </div>
+      <p className="mt-1 text-[17px] leading-normal text-text">{job.role}</p>
+      {job.description ? (
+        <p className="mt-1 flex gap-2.5 pl-4 text-[17px] leading-normal text-muted">
+          <span aria-hidden="true">•</span>
+          <span>{job.description}</span>
+        </p>
+      ) : null}
+    </>
+  );
+
+  return job.href ? (
+    <a href={job.href} className={className}>
+      {content}
+    </a>
+  ) : (
+    <div className={className}>{content}</div>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-full max-w-5xl flex-col gap-12 px-6 py-24 md:gap-16 md:py-24">
-      <header className="max-w-2xl space-y-4">
-        <h1 className="text-6xl font-semibold tracking-tight text-foreground md:text-6xl">
-          Hi, I'm Jason 🍋
-        </h1>
-        <p className="text-2xl leading-relaxed text-foreground/90">
-          Welcome to my digital garden 🌿
-        </p>
-        <nav aria-label="Links" className="pt-2">
-          <ul className="m-0 flex flex-wrap items-center gap-x-6 gap-y-2 p-0 text-lg text-foreground/85">
-            <li className="list-none">
-              <a className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50" href="#">
-                Email
-              </a>
-            </li>
-            <li className="list-none">
-              <a className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50" href="#">
-                LinkedIn
-              </a>
-            </li>
-            <li className="list-none">
-              <a className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50" href="#">
-                GitHub
-              </a>
-            </li>
-            <li className="list-none">
-              <a className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50" href="#">
-                Resume
-              </a>
-            </li>
+    <>
+      <header className="column flex items-baseline justify-between gap-6 pt-8 text-[20px] sm:pt-12">
+        <a href="#about" className="font-medium">
+          🌱
+        </a>
+        <nav aria-label="Main">
+          <ul className="flex gap-x-4 sm:gap-x-6">
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="text-muted transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
       </header>
 
-      <section aria-labelledby="garden-heading" className="flex flex-col gap-4">
-        <h2
-          id="garden-heading"
-          className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
-        >
-          Garden 🌱
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 lg:grid-cols-3">
-          <li>
-            <WidgetSquare
-              meta="Projects · Hackathon"
-              title="ARchemy"
-              description="1st place @ Hack the North 2025, Snap Spectacles AR track."
-              footer={
-                <>
-                  <a
-                    className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50"
-                    href="https://devpost.com/software/archemy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Devpost
-                  </a>
-                  <span className="mx-2 text-foreground/40">|</span>
-                  <a
-                    className="underline decoration-foreground/20 underline-offset-4 hover:decoration-foreground/50"
-                    href="https://github.com/jasonnpan/archemy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
-                </>
-              }
-            />
-          </li>
-          {/* <li>
-            <WidgetSquare
-              meta="Writing · Blog"
-              title="What the heck is a digital garden?"
-              description="Short teaser for a post. Chester-style eyebrow plus title."
-            />
-          </li>
-          <li>
-            <WidgetSquare
-              meta="Hobbies · Eating"
-              title="Philodendron hederaceum ‘Micans’"
-              footer={<span className="uppercase tracking-wide">Araceae</span>}
-            />
-          </li> */}
-        </ul>
-      </section>
+      <main className="pb-24 sm:pb-32">
+        <section id="about" className="column pt-20 sm:pt-24">
+          <h1 className="text-[clamp(2.5rem,15vw,4rem)] font-medium leading-none tracking-[-0.04em]">
+            Jason Pan
+          </h1>
+          {intro ? (
+            <p className="mt-6 max-w-[36em] text-[18px] leading-relaxed text-pretty text-text">
+              {intro}
+            </p>
+          ) : null}
+          <ul
+            aria-label="Links"
+            className="mt-8 flex flex-wrap gap-x-3 gap-y-2 text-[20px]"
+          >
+            {links.map((link, index) => (
+              <li key={link.label} className="inline-block">
+                <a
+                  href={link.href}
+                  className="underline decoration-underline decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
+                >
+                  {link.label}
+                </a>
+                {(index < links.length - 1) && ", "}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section aria-labelledby="work-heading" className="flex flex-col gap-4">
-        <h2
-          id="work-heading"
-          className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
+        <section
+          id="work"
+          aria-labelledby="work-heading"
+          className="column scroll-mt-12 pt-20 sm:pt-24"
         >
-          Experience 🌻
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              meta="Software Engineering Intern"
-              title="Whatnot"
-              description="Infrastructure for the web platform team."
-              date="Summer 2026"
-            />
-          </li>
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              meta="Software Engineering Intern"
-              title="Faire"
-              description="Volume pricing & 5% back sitewide program."
-              date="Summer 2025"
-            />
-          </li>
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              meta="Software Engineering Intern"
-              title="Microart Services"
-              description="Bluetooth & IoT for wine inventory management."
-              date="Fall 2024"
-            />
-          </li>
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              meta="Software Engineering Intern"
-              title="Dandelion Networks"
-              description="Messaging & transactions for a crypto wallet app."
-              date="Winter 2024"
-            />
-          </li>
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              meta="Software Engineering Intern"
-              title="NoTox"
-              description="Personalized recommendations for home products."
-              date="Summer 2023"
-            />
-          </li>
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              meta="Software Engineering Intern"
-              title="Trinity Robotics"
-              description="E-commerce platform for DIY robotics kits."
-              date="Summer 2023"
-            />
-          </li>
-        </ul>
-      </section>
+          <SectionHeading id="work-heading">Experience</SectionHeading>
+          {/* The negative margin cancels the last entry's padding, so section gaps match. */}
+          <ol className="-mb-5 divide-y divide-line">
+            {experience.map((job) => (
+              <li key={`${job.company}-${job.role}`} className="py-1.5">
+                <ExperienceEntry job={job} />
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      <section aria-labelledby="education-heading" className="flex flex-col gap-4">
-        <h2
-          id="education-heading"
-          className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
+        <section
+          id="hobbies"
+          aria-labelledby="hobbies-heading"
+          className="scroll-mt-12 pt-20 sm:pt-24"
         >
-          Education 🍀
-        </h2>
-        <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          <li className="sm:col-span-2 lg:col-span-3">
-            <WidgetWide
-              className="p-4 sm:p-5"
-              meta="Education"
-              title="University of Waterloo"
-              description="Bachelor of Computer Science (BCS)"
-              date="Sep 2022 – Apr 2027"
-            />
-          </li>
-        </ul>
-      </section>
-    </main>
+          <div className="column">
+            <SectionHeading id="hobbies-heading">
+              Hobbies
+            </SectionHeading>
+          </div>
+          <FragranceCollection />
+        </section>
+      </main>
+    </>
   );
 }
