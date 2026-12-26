@@ -101,14 +101,14 @@ export function FragranceCarousel({
         ))}
       </ul>
 
-      <p className="column mt-3 flex items-center gap-2 text-[17px] text-muted">
+      <p className="column mt-3 flex items-center gap-2 text-[15px] text-muted">
         <span aria-hidden="true" className="text-star">
           ★
         </span>
         Current favorite
       </p>
 
-      <div className="column -mb-2 mt-2 flex items-center gap-x-5 text-[19px]">
+      <div className="column -mb-2 mt-2 flex items-center gap-x-5 text-[16px]">
         <button
           type="button"
           className={controlClass}
@@ -125,7 +125,7 @@ export function FragranceCarousel({
         >
           Next
         </button>
-        <p aria-live="polite" className="text-[17px] tabular-nums text-muted">
+        <p aria-live="polite" className="text-[15px] tabular-nums text-muted">
           <span className="sr-only">{fragrances[selected].name}, card </span>
           {selected + 1} of {fragrances.length}
         </p>

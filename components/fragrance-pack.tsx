@@ -38,11 +38,11 @@ export function FragrancePack({
         type="button"
         onClick={onOpen}
         aria-label={`Open the pack of ${label}, ${count} cards`}
-        className="relative flex h-[360px] w-[250px] cursor-pointer flex-col overflow-hidden items-center justify-center rounded-[5px] border border-underline transition-colors hover:border-foreground"
+        className="relative flex h-[360px] w-[250px] cursor-pointer flex-col overflow-hidden items-center justify-center px-9 text-center rounded-[5px] border border-underline transition-colors hover:border-foreground"
       >
         <span aria-hidden="true" className={`${crimpClass} top-0 border-b`} />
-        <span className="text-[27px] font-medium leading-tight">{label}</span>
-        <span className="mt-1 text-[17px] text-muted">{count} cards</span>
+        <span className="text-[23px] font-medium leading-tight">{label}</span>
+        <span className="mt-3 text-[15px] text-muted">{count} cards</span>
         <span aria-hidden="true" className={`${crimpClass} bottom-0 border-t`} />
       </button>
     </motion.div>

@@ -30,7 +30,7 @@ export function FragranceCard({
           <span
             role="img"
             aria-label="Current favorite"
-            className="absolute right-5 top-5 text-[22px] leading-none text-star"
+            className="absolute right-5 top-5 text-[19px] leading-none text-star"
           >
             ★
           </span>
@@ -43,15 +43,15 @@ export function FragranceCard({
           loading="eager"
           className="w-full"
         />
-        <span className="text-[22px] font-medium leading-tight">
+        <span className="text-[19px] font-medium leading-tight">
           {fragrance.name}
         </span>
-        <span className="mt-0.5 text-[17px] text-text">{fragrance.house}</span>
-        <span className="mt-3 text-[17px] leading-snug text-muted">
+        <span className="mt-0.5 text-[15px] text-text">{fragrance.house}</span>
+        <span className="mt-3 text-[15px] leading-snug text-muted">
           {fragrance.notes.join(", ")}
         </span>
         {fragrance.impression ? (
-          <span className="mt-2.5 text-[18px] leading-snug text-text">
+          <span className="mt-2.5 text-[16px] leading-snug text-text">
             {fragrance.impression}
           </span>
         ) : null}
@@ -61,7 +61,7 @@ export function FragranceCard({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${fragrance.name} on Fragrantica (opens in a new tab)`}
-        className="mx-4 mb-4 mt-3 self-start text-[17px] underline decoration-underline decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
+        className="mx-4 mb-4 mt-3 self-start text-[15px] underline decoration-underline decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
       >
         Fragrantica
       </a>
