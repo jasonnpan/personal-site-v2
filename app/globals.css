@@ -7,9 +7,6 @@
   --muted: #6b6f78;
   --underline: #c9ccd3;
   --line: #e6e6e1;
-  /* Used only by the trading cards. */
-  --ink: #38322d;
-  --stock: #f1ebdc;
 }
 
 @theme inline {
@@ -19,9 +16,6 @@
   --color-muted: var(--muted);
   --color-underline: var(--underline);
   --color-line: var(--line);
-  --color-ink: var(--ink);
-  --color-stock: var(--stock);
-  --font-card: var(--font-bevan), Rockwell, ui-serif, serif;
   --font-sans: var(--font-newsreader), ui-serif, Georgia, serif;
 }
 

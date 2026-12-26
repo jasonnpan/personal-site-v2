@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Bevan, Newsreader } from "next/font/google";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-newsreader",
-});
-
-const bevan = Bevan({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bevan",
 });
 
 export const metadata: Metadata = {
@@ -32,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${bevan.variable} h-full antialiased`}>
+    <html lang="en" className={`${newsreader.variable} h-full antialiased`}>
       <body className="min-h-full bg-background font-sans text-foreground">
         {children}
       </body>

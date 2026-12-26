@@ -1,44 +1,61 @@
-import { FragranceArt } from "@/components/fragrance-art";
+import Image from "next/image";
 import type { Fragrance } from "@/data/fragrances";
 
 type FragranceCardProps = {
   fragrance: Fragrance;
-  number: number;
   isSelected: boolean;
   onSelect: () => void;
 };
 
 export function FragranceCard({
   fragrance,
-  number,
   isSelected,
   onSelect,
 }: FragranceCardProps) {
   return (
-    <button
-      type="button"
-      aria-pressed={isSelected}
-      onClick={onSelect}
-      className={`flex h-[430px] w-full cursor-pointer flex-col rounded-[5px] border border-ink/25 bg-stock p-2.5 text-left text-ink transition-[opacity,translate] duration-300 motion-reduce:transition-none ${
-        isSelected ? "-translate-y-1.5" : "opacity-70 hover:opacity-100"
+    <div
+      className={`flex h-full flex-col rounded-[5px] border bg-background transition-[opacity,translate,border-color] duration-300 motion-reduce:transition-none ${
+        isSelected
+          ? "-translate-y-1.5 border-foreground"
+          : "border-underline opacity-70 hover:opacity-100"
       }`}
     >
-      <FragranceArt scene={fragrance.scene} />
-      <span className="flex flex-1 flex-col px-1.5 pb-1 pt-3.5">
-        <span className="flex items-baseline justify-between gap-2">
-          <span className="font-card text-[25px] leading-tight">
-            {fragrance.name}
-          </span>
-          <span className="text-[15px] tabular-nums">{number}</span>
+      <button
+        type="button"
+        aria-pressed={isSelected}
+        onClick={onSelect}
+        className="flex w-full flex-1 cursor-pointer flex-col px-4 text-left"
+      >
+        <Image
+          src={`/fragrances/${fragrance.image}`}
+          alt=""
+          width={230}
+          height={230}
+          loading="eager"
+          className="w-full"
+        />
+        <span className="text-[22px] font-medium leading-tight">
+          {fragrance.name}
         </span>
-        <span className="mt-0.5 text-[15px]">{fragrance.house}</span>
-        <span className="mt-3 border-t border-ink/25 pt-3 text-[15px] leading-snug">
+        <span className="mt-0.5 text-[17px] text-text">{fragrance.house}</span>
+        <span className="mt-3 text-[17px] leading-snug text-muted">
           {fragrance.notes.join(", ")}
         </span>
-        <span className="mt-2.5 text-[16px] leading-snug">
-          {fragrance.impression}
-        </span>
-      </span>
-    </button>
+        {fragrance.impression ? (
+          <span className="mt-2.5 text-[18px] leading-snug text-text">
+            {fragrance.impression}
+          </span>
+        ) : null}
+      </button>
+      <a
+        href={fragrance.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${fragrance.name} on Fragrantica (opens in a new tab)`}
+        className="mx-4 mb-4 mt-3 self-start text-[17px] underline decoration-underline decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
+      >
+        Fragrantica
+      </a>
+    </div>
   );
 }

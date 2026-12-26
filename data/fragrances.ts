@@ -1,48 +1,111 @@
-export type Scene = "cedar" | "shore" | "tea" | "fig" | "rain";
-
 export type Fragrance = {
   name: string;
   house: string;
   notes: string[];
+  /** Your own words. Left out of the card while empty. */
   impression: string;
-  scene: Scene;
+  /** File in public/fragrances. */
+  image: string;
+  /** Fragrantica page. */
+  href: string;
 };
 
-// PLACEHOLDER: every fragrance, house and impression below is made up.
 export const fragrances: Fragrance[] = [
   {
-    name: "Cedar Room",
-    house: "Sample House",
-    notes: ["cedar", "black pepper", "vetiver"],
-    impression: "Sample text. Dry and quiet, like the inside of an old closet.",
-    scene: "cedar",
+    name: "Sailing Day",
+    house: "Maison Margiela Replica",
+    notes: ["aquatic accord", "iris", "red seaweed"],
+    impression: "",
+    image: "Maison_Margiela.png",
+    href: "https://www.fragrantica.com/perfume/Maison-Martin-Margiela/Sailing-Day-47891.html",
   },
   {
-    name: "Salt Orchard",
-    house: "Sample House",
-    notes: ["pear", "sea salt", "driftwood"],
-    impression: "Sample text. Fruit left out on a windy beach.",
-    scene: "shore",
+    name: "Acqua di Giò EDT",
+    house: "Giorgio Armani",
+    notes: ["marine notes", "bergamot", "cedarwood"],
+    impression: "",
+    image: "Giorgio_Armani_-_ADG_EDT.png",
+    href: "https://www.fragrantica.com/perfume/Giorgio-Armani/Acqua-di-Gio-410.html",
   },
   {
-    name: "Paper Tea",
-    house: "Sample House",
-    notes: ["black tea", "bergamot", "paper"],
-    impression: "Sample text. A second cup and a library book.",
-    scene: "tea",
+    name: "Le Beau Le Parfum",
+    house: "Jean Paul Gaultier",
+    notes: ["pineapple", "coconut", "tonka bean"],
+    impression: "",
+    image: "JPG_-_Le_Beau.png",
+    href: "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Le-Beau-Le-Parfum-72158.html",
   },
   {
-    name: "Night Fig",
-    house: "Sample House",
-    notes: ["fig leaf", "iris", "sandalwood"],
-    impression: "Sample text. Green at first, then soft and late.",
-    scene: "fig",
+    name: "Voyage",
+    house: "Nautica",
+    notes: ["apple", "lotus", "cedar"],
+    impression: "",
+    image: "Nautica_-_Voyage.png",
+    href: "https://www.fragrantica.com/perfume/Nautica/Nautica-Voyage-913.html",
+  },
+  // The three Jo Malones share one drawing.
+  {
+    name: "Lime Basil & Mandarin",
+    house: "Jo Malone London",
+    notes: ["mandarin", "basil", "amberwood"],
+    impression: "",
+    image: "Jo_Malone.png",
+    href: "https://www.fragrantica.com/perfume/Jo-Malone-London/Lime-Basil-Mandarin-5585.html",
   },
   {
-    name: "Warm Rain",
-    house: "Sample House",
-    notes: ["petrichor", "moss", "amber"],
-    impression: "Sample text. Pavement ten minutes after a storm.",
-    scene: "rain",
+    name: "Wood Sage & Sea Salt",
+    house: "Jo Malone London",
+    notes: ["ambrette seeds", "sea salt", "sage"],
+    impression: "",
+    image: "Jo_Malone.png",
+    href: "https://www.fragrantica.com/perfume/Jo-Malone-London/Wood-Sage-Sea-Salt-25529.html",
+  },
+  {
+    name: "Sea Salt & Bergamot",
+    house: "Jo Malone London",
+    notes: ["bergamot", "sea salt", "driftwood"],
+    impression: "",
+    image: "Jo_Malone.png",
+    href: "https://www.fragrantica.com/perfume/Jo-Malone-London/Sea-Salt-Bergamot-134750.html",
+  },
+  {
+    name: "Pour Homme",
+    house: "Versace",
+    notes: ["neroli", "clary sage", "amber"],
+    impression: "",
+    image: "Versace_-_Pour_Homme.png",
+    href: "https://www.fragrantica.com/perfume/Versace/Versace-Pour-Homme-2318.html",
+  },
+  {
+    name: "Y EDT",
+    house: "Yves Saint Laurent",
+    notes: ["bergamot", "lavender", "cedarwood"],
+    impression: "",
+    image: "YSL_-_Y_EDT.png",
+    href: "https://www.fragrantica.com/perfume/Yves-Saint-Laurent/Y-Eau-de-Toilette-73440.html",
+  },
+  {
+    name: "Philosykos",
+    house: "Diptyque",
+    notes: ["fig leaf", "fig wood", "black pepper"],
+    impression: "",
+    image: "Diptyque_-_Philosykos_EDT.png",
+    href: "https://www.fragrantica.com/perfume/Diptyque/Philosykos-Eau-de-Toilette-72040.html",
+  },
+  {
+    name: "Do Son",
+    house: "Diptyque",
+    notes: ["tuberose", "orange blossom", "jasmine"],
+    impression: "",
+    image: "Diptyque_-_Doson_EDT.png",
+    href: "https://www.fragrantica.com/perfume/Diptyque/Do-Son-Eau-de-Toilette-6501.html",
+  },
+  {
+    name: "Terre d'Hermès",
+    house: "Hermès",
+    notes: ["orange", "flint", "vetiver"],
+    impression: "",
+    image: "Hermes_-_TDH.png",
+    href: "https://www.fragrantica.com/perfume/Hermes/Terre-d-Hermes-17.html",
   },
 ];

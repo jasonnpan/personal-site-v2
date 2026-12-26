@@ -94,7 +94,6 @@ export function FragranceCarousel({
           >
             <FragranceCard
               fragrance={fragrance}
-              number={index + 1}
               isSelected={index === selected}
               onSelect={() => select(index)}
             />
@@ -102,7 +101,7 @@ export function FragranceCarousel({
         ))}
       </ul>
 
-      <div className="column mt-3 flex items-center gap-x-5 text-[17px]">
+      <div className="column mt-3 flex items-center gap-x-5 text-[19px]">
         <button
           type="button"
           className={controlClass}
@@ -119,7 +118,7 @@ export function FragranceCarousel({
         >
           Next
         </button>
-        <p aria-live="polite" className="text-[15px] tabular-nums text-muted">
+        <p aria-live="polite" className="text-[17px] tabular-nums text-muted">
           <span className="sr-only">{fragrances[selected].name}, card </span>
           {selected + 1} of {fragrances.length}
         </p>
@@ -128,7 +127,7 @@ export function FragranceCarousel({
           className={`${controlClass} ml-auto`}
           onClick={onClose}
         >
-          Back to pack
+          Open More Packs
         </button>
       </div>
     </motion.div>

@@ -12,7 +12,7 @@ function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
   return (
     <h2
       id={id}
-      className="border-b border-line pb-3.5 text-[24px] font-medium leading-none text-muted"
+      className="border-b border-line pb-3.5 text-[27px] font-medium leading-none text-muted"
     >
       {children}
     </h2>
@@ -26,17 +26,17 @@ function ExperienceEntry({ job }: { job: Experience }) {
     <>
       <div className="flex items-baseline justify-between gap-6">
         <h3
-          className={`text-lg font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors ${
+          className={`text-[21px] font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors ${
             job.href ? "group-hover:decoration-foreground" : ""
           }`}
         >
           {job.company}
         </h3>
-        <p className="shrink-0 text-[15px] text-muted">{job.dates}</p>
+        <p className="shrink-0 text-[17px] text-muted">{job.dates}</p>
       </div>
-      <p className="mt-1 text-[17px] leading-normal text-text">{job.role}</p>
+      <p className="mt-1 text-[19px] leading-normal text-text">{job.role}</p>
       {job.description ? (
-        <p className="mt-1 flex gap-2.5 pl-4 text-[17px] leading-normal text-muted">
+        <p className="mt-1 flex gap-2.5 pl-4 text-[19px] leading-normal text-muted">
           <span aria-hidden="true">•</span>
           <span>{job.description}</span>
         </p>
@@ -56,7 +56,7 @@ function ExperienceEntry({ job }: { job: Experience }) {
 export default function Home() {
   return (
     <>
-      <header className="column flex items-baseline justify-between gap-6 pt-8 text-[20px] sm:pt-12">
+      <header className="column flex items-baseline justify-between gap-6 pt-8 text-[22px] sm:pt-12">
         <a href="#about" className="font-medium">
           🌱
         </a>
@@ -78,17 +78,17 @@ export default function Home() {
 
       <main className="pb-24 sm:pb-32">
         <section id="about" className="column pt-20 sm:pt-24">
-          <h1 className="text-[clamp(2.5rem,15vw,4rem)] font-medium leading-none tracking-[-0.04em]">
+          <h1 className="text-[clamp(2.5rem,17vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">
             Jason Pan
           </h1>
           {intro ? (
-            <p className="mt-6 max-w-[36em] text-[18px] leading-relaxed text-pretty text-text">
+            <p className="mt-6 max-w-[36em] text-[20px] leading-relaxed text-pretty text-text">
               {intro}
             </p>
           ) : null}
           <ul
             aria-label="Links"
-            className="mt-8 flex flex-wrap gap-x-3 gap-y-2 text-[20px]"
+            className="mt-8 flex flex-wrap gap-x-3 gap-y-2 text-[22px]"
           >
             {links.map((link, index) => (
               <li key={link.label} className="inline-block">
